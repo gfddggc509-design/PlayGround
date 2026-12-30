@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a27" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>PUGS: LAST STAND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pugs Last Stand home"><span class="brand-mark">P<span>•</span></span><span class="brand-copy"><b>PUGS:<em> LAST STAND</em></b><small>EARTH DEFENSE NETWORK // 2089</small></span></a>
+      <div class="campaign"><span class="eyebrow">ACTIVE THEATER</span><select id="mapSelect" aria-label="Battlefield"><option value="metro">01 · Ruined Metropolis</option><option value="capital">02 · Pug Capital</option><option value="lab">03 · Blacksite 09</option><option value="waste">04 · Cinder Wastes</option><option value="forest">05 · The Hollowgreen</option><option value="port">06 · Old Earth Spaceport</option></select></div>
+      <div class="top-status"><span class="signal"><i></i> DEFENSE GRID ONLINE</span><button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫</button><button id="pauseBtn" class="icon-btn" aria-label="Pause game" title="Pause">Ⅱ</button></div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="left-rail">
+        <div class="rail-heading"><div><span class="eyebrow">OPERATION</span><h1>LAST<br>STAND<span>.</span></h1></div><div class="live-tag"><i></i> LIVE</div></div>
+        <div class="mission-card"><div class="mission-art"><span class="moon"></span><span class="city-line"></span><span class="mission-cross">✦</span></div><div class="mission-meta"><b id="missionName">RUINED METROPOLIS</b><span>SECTOR 07 / NORTH GATE</span></div></div>
+        <div class="stat-stack">
+          <div class="stat-row"><span class="stat-icon health">✚</span><div class="stat-text"><small>HQ INTEGRITY</small><b id="healthText">100<span>%</span></b></div><div class="meter"><i id="healthBar"></i></div></div>
+          <div class="stat-row"><span class="stat-icon resource">◈</span><div class="stat-text"><small>SCRAP CREDITS</small><b id="creditsText">320</b></div><span class="stat-extra">+<i id="incomeText">0</i>/W</span></div>
+          <div class="stat-row"><span class="stat-icon wave">⌁</span><div class="stat-text"><small>THREAT WAVE</small><b><span id="waveText">01</span><span class="muted"> / 20</span></b></div><span class="wave-state" id="waveState">READY</span></div>
+        </div>
+        <div class="wave-card"><div class="wave-card-head"><span class="eyebrow">INCOMING THREAT</span><span id="threatTimer">--:--</span></div><div class="threat-row"><div class="threat-avatar">☠</div><div><b id="threatName">SCOUT CLUSTER</b><small id="threatDesc">Fast · Light armor</small></div><div class="threat-count" id="threatCount">× 8</div></div><div class="wave-progress"><i id="waveProgress"></i></div><div class="wave-foot"><span>ALIEN ACTIVITY</span><span id="enemyCount">0 CONTACTS</span></div></div>
+        <div class="intel"><div class="intel-title"><span>◉</span> FIELD INTEL <i></i></div><p id="intelText">“They came through the sky like a wound. Hold the line, pups.”</p><small>— COMMANDER BISCUIT</small></div>
+        <button id="researchBtn" class="research-button"><span class="research-icon">⌬</span><span><b>R&D LAB</b><small>FIELD RESEARCH</small></span><span class="research-arrow">↗</span></button>
+      </aside>
+
+      <section class="battlefield-panel">
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" aria-label="Isometric battlefield. Click a build pad to place a tower, then select a tower to upgrade it."></canvas>
+          <div class="scene-vignette"></div>
+          <div class="canvas-topline"><div class="sector-pill"><span>◈</span> <b id="sectorLabel">NORTH GATE</b><i>·</i> DEFENSE PERIMETER</div><div class="weather"><span>☾</span> 02:47 AM <i>·</i> 14°C</div></div>
+          <div class="map-legend"><span><i class="legend-route"></i> INVASION ROUTE</span><span><i class="legend-pad"></i> BUILD SITE</span></div>
+          <div class="toast" id="toast" role="status"></div>
+          <div class="pause-overlay" id="pauseOverlay"><div>SIMULATION PAUSED<small>Click the pause control to resume</small></div></div>
+        </div>
+        <div class="battle-controls"><div class="control-tip"><span class="keycap">?</span><span>SELECT A <b>BUILD SITE</b> TO DEPLOY</span></div><div class="battle-actions"><button id="speedBtn" class="speed-btn">▶▶ <span>1×</span></button><button id="waveBtn" class="launch-btn"><span class="launch-glyph">▶</span><span><b>DEPLOY NEXT WAVE</b><small>THEY'RE COMING. ARE YOU READY?</small></span><span class="launch-shortcut">SPACE</span></button></div></div>
+      </section>
+
+      <aside class="right-rail">
+        <div class="panel-title"><div><span class="eyebrow">DEFENSE NETWORK</span><h2>ARMORY <span id="towerCount">00</span></h2></div><button id="helpBtn" class="help-btn" title="How to play">?</button></div>
+        <div class="armory-list" id="armoryList"></div>
+        <div class="tower-detail" id="towerDetail"><div class="detail-empty"><span>⌖</span><b>NO UNIT SELECTED</b><small>Select an armed tower<br>or tap an empty build site</small></div></div>
+        <div class="squad-footer"><div class="avatar-badge">🐶</div><div><b>THE GOOD BOY DIVISION</b><small>“Sit. Stay. Save the world.”</small></div><span class="morale"><i></i> 100%</span></div>
+      </aside>
+    </section>
+    <footer class="footer"><span><b>PLS</b> // PUGS LAST STAND</span><span>EARTH IS OURS. <b>KEEP IT THAT WAY.</b></span><span>BUILD <b>0.8.9</b> <i>·</i> AUTOSAVE ON</span></footer>
+    <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><span class="eyebrow" id="modalEyebrow">FIELD MANUAL</span><h2 id="modalTitle">HOW TO HOLD THE LINE</h2><div id="modalContent"></div></section></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
